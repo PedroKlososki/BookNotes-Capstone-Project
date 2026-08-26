@@ -1,0 +1,48 @@
+<%- include("partials/header.ejs"); -%>
+
+<div class="container">
+    <div class="form-container">
+        <% if (locals.data) { %>
+            <form class="new_form" action="/edit/save" method="post">
+                <label for="book_name" >Book name:</label>
+                <input type="text" name="book_name" id="new_book_name" value="<%=data.book_name %>" required>
+                <input name="id" value="<%=data.id%>" hidden/>
+                <label for="author_name">Author of Book:</label>
+                <input type="text" name="author_name" id="new_author_name" value="<%=data.author_name %>" required>
+                <label for="isbn">URL of cover:</label>
+                <input type="text" name="isbn" id="isbn" value="<%=data.cover_url %>" required>
+                <label for="note">Notes:</label>
+                <textarea class="new_note_text" rows="4" name="note" required><%=data.note %></textarea>
+                <select name="star" class="btn btn_select" >
+                    <option value="1" <%= data.stars == 1 ? "selected" : ""%>>★☆☆☆☆</option>
+                    <option value="2" <%= data.stars == 2 ? "selected" : ""%>>★★☆☆☆</option>
+                    <option value="3" <%= data.stars == 3 ? "selected" : ""%>>★★★☆☆</option>
+                    <option value="4" <%= data.stars == 4 ? "selected" : ""%>>★★★★☆</option>
+                    <option value="5" <%= data.stars == 5 ? "selected" : ""%>>★★★★★</option>
+                </select>
+                <button class="btn">Send note</button>
+            </form>
+        <% } else { %>
+            <form class="new_form" action="/new" method="post">
+            <label for="book_name">Book name:</label>
+            <input type="text" name="book_name" id="new_book_name" required>
+            <label for="author_name">Author of Book:</label>
+            <input type="text" name="author_name" id="new_author_name" required>
+            <label for="isbn">URL of cover:</label>
+            <input type="text" name="isbn" id="isbn" required>
+            <label for="note">Notes:</label>
+            <textarea class="new_note_text" rows="4" name="note" required></textarea>
+            <select name="star" class="btn btn_select">
+                <option value="1">★☆☆☆☆</option>
+                <option value="2">★★☆☆☆</option>
+                <option value="3">★★★☆☆</option>
+                <option value="4">★★★★☆</option>
+                <option value="5">★★★★★</option>
+            </select>
+            <button class="btn">Send note</button>
+        </form>
+        <% } %>
+    </div>
+</div>
+
+<%- include("partials/footer.ejs"); -%>

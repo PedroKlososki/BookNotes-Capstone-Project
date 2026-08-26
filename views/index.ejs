@@ -1,0 +1,71 @@
+<%- include("partials/header.ejs"); -%>
+
+    <div class="container">
+        <div class="container-search">
+            <form class="new_note" action="/new" method="get">
+                <button type="submit" class="btn btn_new_note">Create new Note</button>
+            </form>
+            <form class="search" action="/search" method="POST">
+                <div class="input_book">
+                    <input type="text" id="book_name" name="book_name" placeholder="A Waiting seed" autofocus autocomplete="off"/>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn_recency" id="recency" name="recency" value="<%=locals.recency ? recency : 'ASC'%>"><%=(recency === "ASC") ? 'Older' : 'Recently'%></button>
+                    <select name="star" class="btn btn_select">
+                        <option value="">☆☆☆☆☆</option>
+                        <option value="1">★☆☆☆☆</option>
+                        <option value="2">★★☆☆☆</option>
+                        <option value="3">★★★☆☆</option>
+                        <option value="4">★★★★☆</option>
+                        <option value="5">★★★★★</option>
+                    </select>
+                    <button type="submit" class="btn btn_search">Search</button>
+                </div>
+            </form>
+        </div>
+        <% if( locals.books ){ %>
+
+            <% books.forEach((book) => { %>
+                <div class="container-book">
+
+                    <div class="cover">
+                        <img src="<%=book.cover_url%>" alt="book cover"/>
+                    </div>
+                    <div class="informations">
+                        <h2 class="info_book_name" ><%=book.book_name%></h2>
+                        <h3 class="info_author_name" ><%=book.author_name%></h3>
+                        <textarea class="info_notes" disabled readonly><%=book.note%></textarea>
+                        <h3 class="stars_book">
+                            <% let star = book.stars;let stars = ""; while (star > 0) { %>
+                                <% stars += '★'; %>
+                                <% star--; %>
+                                <% } %>
+                                <%=stars.padEnd(5, '☆')%>
+                        </h3>
+                    
+                    <h3><%=book.date_note.getDate()%>/<%=String(book.date_note.getMonth()+1).padStart(2,'0')%>/<%=book.date_note.getFullYear()%></h3>
+                    <form class="buttons" method="post">
+                        <button class="btn button" formaction="/edit" name="id" onclick="this.form.submit()" value="<%=book.id%>">Edit</button>
+                        <button class="btn button" formaction="/delete" name="id" onclick="this.form.submit()" value="<%=book.id%>">Delete</button>
+                    </form>
+                </div>
+            </div>
+            <% }) %>
+        <% } else { %>
+            <h1 id="message">there are no one book notes.</h1>
+        <% } %>
+    </div>
+    <script>
+        const button = document.getElementById('recency');
+        button.addEventListener('click', () => {
+
+            if (button.value === "ASC"){
+                button.value = "DESC";
+                button.innerHTML = "Recently";
+            } else {
+                button.value = "ASC";
+                button.innerHTML = "Older"
+            }
+        });
+    </script>
+<%- include("partials/footer.ejs"); -%>
